@@ -207,7 +207,7 @@ export const Home = () => {
               key={filme.id}
               id={filme.id}
               titulo={filme.titulo}
-              genero={filme.genero}
+              genero={GENERO_LABELS[filme.genero] || filme.genero}
               duracaoMinutos={filme.duracaoMinutos}
               urlPoster={filme.urlPoster}
               descricao={filme.descricao}
