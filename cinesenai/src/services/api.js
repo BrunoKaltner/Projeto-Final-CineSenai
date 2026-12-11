@@ -69,8 +69,8 @@ export const api = {
 
     uploadImagem: (id, arquivo) => {
       const formData = new FormData();
-      formData.append('iamgem', arquivo)
-      return request(`/api/filmes/${id}/iamgem`, {method: "POST", body: formData});
+      formData.append('imagem', arquivo)
+      return request(`/api/filmes/${id}/imagem`, {method: "POST", body: formData});
     },
     removerImagem: (id) => request(`/api/filmes/${id}/imagem`, {method: "DELETE"}),
   },
@@ -85,11 +85,11 @@ export const api = {
   sessoes: {
     // listarPorFilme e listarPorData                      QUERY PARAMETERS
     listarPorFilme: (filmeId) => request(`/api/sessoes?filmeId=${filmeId}`),
-    listarPorData: (data) => request(`/api/sessoes?data${data}`),
+    listarPorData: (data) => request(`/api/sessoes?data=${data}`),
     listarAssentos: (id) => request (`/api/sessoes/${id}/assentos`),
     // buscarPorId, criar e deletar
     buscarPorId: (id) => request(`/api/sessoes/${id}`),
-    criar: (filme) => request("/api/sessoes", {method: 'POST', body: JSON.stringify(filme)}),
+    criar: (sessoes) => request("/api/sessoes", {method: 'POST', body: JSON.stringify(sessoes)}),
     deletar: (id) => request(`/api/sessoes/${id}`, {method: 'DELETE'}),
   },
 
@@ -100,9 +100,9 @@ export const api = {
 
 
     admin: {
-      listarReservas: () => (`/api/admin/reservas`),
-      gerarRelatorio: () => (`/api/admin/reservas`),
-      promoverUsuario: (id) => (`/api/admin/usuarios/${id}/promover`, {method: 'PATCH'}),
+      listarReservas: () => request(`/api/admin/reservas`),
+      gerarRelatorio: () => request(`/api/admin/reservas`),
+      promoverUsuario: (id) => request(`/api/admin/usuarios/${id}/promover`, {method: 'PATCH'}),
     },
 
     reservas: {
