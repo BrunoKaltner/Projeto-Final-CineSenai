@@ -9,11 +9,15 @@ import { AuthProvider } from "./context/AuthContext";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { ReservaAssentos } from "./pages/ReservaAssentos";
 import { MinhasReservas } from "./pages/MinhasReservas";
+import { Cadastro } from './pages/Cadastro';
+import { ToastProvider } from './context/ToastContext';
 
 function App() {
   return (
     <BrowserRouter>
+    <ToastProvider>
       <AuthProvider>
+        
         <Navbar />
 
         <Routes>
@@ -22,7 +26,7 @@ function App() {
           <Route path="*" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/sessoes" element={<Sessoes />} />
-
+          <Route path="/cadastro" element={<Cadastro />} />
           <Route
             path="/admin"
             element={
@@ -50,7 +54,9 @@ function App() {
         </Routes>
 
         <Rodape />
+        
       </AuthProvider>
+      </ToastProvider>
     </BrowserRouter>
   );
 }

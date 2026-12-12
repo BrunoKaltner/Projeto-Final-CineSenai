@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { api } from '../services/api';
 import './DetalheFilme.css';
+import { useToast } from '../context/ToastContext';
 
 // 📋 copie aqui o GENERO_LABELS do Home.jsx
 const GENERO_LABELS = {
@@ -27,12 +28,14 @@ export const DetalheFilme = () => {
   const navigate = useNavigate();
   const [filme, setFilme] = useState(null);
   const [loading, setLoading] = useState(true);
+  const { showToast } = useToast();
 
   const carregarDados = async () => {
     setLoading(true);
     try {
       setFilme(await api.filmes.buscarPorId(id));
     } catch {
+      showToast('Filme não encontrado.', 'error');
       navigate('/');
       return;
     }

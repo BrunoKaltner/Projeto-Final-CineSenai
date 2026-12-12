@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "./Home.css";
 import { FilmeCard } from "../components/FilmeCard";
 import { api } from "../services/api";
+import { useToast } from '../context/ToastContext';
 
 const GENERO_LABELS = {
   ACAO: "Ação",
@@ -24,7 +25,7 @@ export const Home = () => {
   // 3 variaveis no estado
   // Nome, Funcao para Alterar, valor inicial
   const [filmes, setFilmes] = useState([]);
-
+  const { showToast } = useToast();
   const carregarFilmes = async () => {
     setLoading(true);
     setErro("");
@@ -34,7 +35,7 @@ export const Home = () => {
       const data = await api.filmes.listar();
       setFilmes(data);
     } catch (err) {
-      setErro("Erro ao carregar catálogo de filmes.");
+      showToast('Erro ao carregar os filmes.', 'error');
     } finally {
       // Executa no caso Try e no caso Catch
       setLoading(false);

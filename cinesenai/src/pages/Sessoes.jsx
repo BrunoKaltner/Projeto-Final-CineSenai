@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import { api } from "../services/api";
 import { Link , useNavigate ,useSearchParams } from "react-router-dom";
-import { formatarData, formatarHora, formatarPreco } from "../utils/formatar"
-import "./Sessoes.css"
+import { formatarData, formatarHora, formatarPreco } from "../utils/formatar";
+import "./Sessoes.css";
+import { useToast } from '../context/ToastContext';
 
 export const Sessoes = () => {    
     const [searchParams] = useSearchParams();
     const filmeId = searchParams.get('filmeId');
     const navigate = useNavigate();
-    
+    const { showToast } = useToast();
     //Carregar os dados da pagina
   const [sessoes, setSessoes] = useState([]);
   
@@ -18,7 +19,7 @@ export const Sessoes = () => {
         const data = await api.sessoes.listarPorFilme(filmeId);
         setSessoes(data)
     } catch (err) {
-        console.error(err)
+        showToast('Erro ao carregar as sessões.', 'error');
     }
   }
 

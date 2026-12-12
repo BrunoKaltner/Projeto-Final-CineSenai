@@ -3,22 +3,24 @@ import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { formatarData, formatarHora, formatarPreco } from '../utils/formatar';
 import './MinhasReservas.css';
+import { useToast } from '../context/ToastContext';
 
 export const MinhasReservas = () => {
   const [reservas, setReservas] = useState([]);
   const [loading, setLoading] = useState(true);
-
+  const { showToast } = useToast();
   const carregarReservas = async () => {
     try {
       setReservas(await api.reservas.listarMinhas());
     } catch (err) {
-      console.error(err);
+      showToast('Erro ao carregar suas reservas.', 'error');
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
+    showToast('Reserva cancelada.');
     carregarReservas();
   }, []);
 
@@ -30,7 +32,7 @@ export const MinhasReservas = () => {
       await api.reservas.cancelar(id);
       carregarReservas();
     } catch (err) {
-      alert(err.message);
+      showToast(err.message, 'error');
     }
   };
 

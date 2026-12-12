@@ -4,11 +4,12 @@ import { api } from '../services/api';
 import { formatarData, formatarHora, formatarPreco } from '../utils/formatar';
 import { agruparPorFileira } from '../utils/assentos';
 import './ReservaAssentos.css';
+import { useToast } from '../context/ToastContext';
 
 export const ReservaAssentos = () => {
   const { sessaoId } = useParams();
   const navigate = useNavigate();
-
+  const { showToast } = useToast();
   // Cria uma variavel no React
   const [sessao, setSessao] = useState(null);
   const [assentos, setAssentos] = useState([]);
@@ -21,7 +22,7 @@ export const ReservaAssentos = () => {
       setSessao(await api.sessoes.buscarPorId(sessaoId));
       setAssentos(await api.sessoes.listarAssentos(sessaoId));
     } catch (err) {
-      console.error(err);
+      showToast('Erro ao carregar a sessão.', 'error');
     }
   };
 
@@ -52,10 +53,10 @@ export const ReservaAssentos = () => {
   const reservar = async () => {
     try {
       await api.reservas.criar(sessaoId, selecionados);
-      alert('Reserva realizada! Bom filme.');
+      showToast('Reserva realizada! Bom filme.');
       navigate('/minhas-reservas');
     } catch (err) {
-      alert(err.message);
+      showToast(err.message, 'error');
     }
   };
   if (!sessao) return <p className="container">Carregando...</p>;
