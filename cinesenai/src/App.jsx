@@ -11,6 +11,13 @@ import { ReservaAssentos } from "./pages/ReservaAssentos";
 import { MinhasReservas } from "./pages/MinhasReservas";
 import { Cadastro } from './pages/Cadastro';
 import { ToastProvider } from './context/ToastContext';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminFilmes from './pages/admin/AdminFilmes';
+import AdminSalas from './pages/admin/AdminSalas';
+import AdminSessoes from './pages/admin/AdminSessoes';
+import AdminReservas from './pages/admin/AdminReservas';
+import AdminUsuarios from './pages/admin/AdminUsuarios';
+
 
 function App() {
   return (
@@ -31,10 +38,15 @@ function App() {
             path="/admin"
             element={
               <ProtectedRoute somenteAdmin>
-                <h1 className="container">Em breve</h1>
+                <AdminDashboard />
               </ProtectedRoute>
             }
           />
+          <Route path="/admin/filmes" element={<ProtectedRoute somenteAdmin><AdminFilmes /></ProtectedRoute>} />
+          <Route path="/admin/salas" element={<ProtectedRoute somenteAdmin><AdminSalas /></ProtectedRoute>} />
+          <Route path="/admin/sessoes" element={<ProtectedRoute somenteAdmin><AdminSessoes /></ProtectedRoute>} />
+          <Route path="/admin/reservas" element={<ProtectedRoute somenteAdmin><AdminReservas /></ProtectedRoute>} />
+          <Route path="/admin/usuarios" element={<ProtectedRoute somenteAdmin><AdminUsuarios /></ProtectedRoute>} />
           <Route
             path="/reservas/nova/:sessaoId"
             element={
@@ -52,6 +64,7 @@ function App() {
             }
           />
         </Routes>
+        
 
         <Rodape />
         

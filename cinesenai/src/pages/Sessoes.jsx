@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { api } from "../services/api";
 import { Link , useNavigate ,useSearchParams } from "react-router-dom";
 import { formatarData, formatarHora, formatarPreco } from "../utils/formatar";
@@ -14,18 +14,18 @@ export const Sessoes = () => {
   const [sessoes, setSessoes] = useState([]);
   
   // Função que le da API
-  const carregarSessoes = async () => {
+  const carregarSessoes = useCallback(async () => {
     try {
         const data = await api.sessoes.listarPorFilme(filmeId);
         setSessoes(data)
-    } catch (err) {
+    } catch {
         showToast('Erro ao carregar as sessões.', 'error');
     }
-  }
+  }, [filmeId, showToast]);
 
   useEffect(
     () => { carregarSessoes() },
-    []
+    [carregarSessoes]
   )
 
   return (

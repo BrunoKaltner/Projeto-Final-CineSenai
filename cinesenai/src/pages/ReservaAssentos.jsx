@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { api } from '../services/api';
 import { formatarData, formatarHora, formatarPreco } from '../utils/formatar';
@@ -17,21 +17,21 @@ export const ReservaAssentos = () => {
 
   //Função que carrega a sessão e o assento
   //Assincrona - Realiza ações que podem demorar (async/await)
-  const carregar = async () => {
+  const carregar = useCallback(async () => {
     try {
       setSessao(await api.sessoes.buscarPorId(sessaoId));
       setAssentos(await api.sessoes.listarAssentos(sessaoId));
-    } catch (err) {
+    } catch {
       showToast('Erro ao carregar a sessão.', 'error');
     }
-  };
+  }, [sessaoId, showToast]);
 
   // useEffect - Realiza uma ação quando o site abre
   // Quando o site abrir carregue
   // Tambem carregue se o sessaoId mudar
   useEffect(() => {
     carregar();
-  }, [sessaoId]);
+  }, [carregar]);
 
   // 👉 o passo 3 entra aqui
 

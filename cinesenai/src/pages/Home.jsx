@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import "./Home.css";
 import { FilmeCard } from "../components/FilmeCard";
 import { api } from "../services/api";
@@ -25,8 +25,9 @@ export const Home = () => {
   // 3 variaveis no estado
   // Nome, Funcao para Alterar, valor inicial
   const [filmes, setFilmes] = useState([]);
+  const [erro, setErro] = useState("");
   const { showToast } = useToast();
-  const carregarFilmes = async () => {
+  const carregarFilmes = useCallback(async () => {
     setLoading(true);
     setErro("");
 
@@ -34,24 +35,24 @@ export const Home = () => {
     try {
       const data = await api.filmes.listar();
       setFilmes(data);
-    } catch (err) {
+    } catch {
+      setErro('Erro ao carregar os filmes.');
       showToast('Erro ao carregar os filmes.', 'error');
     } finally {
       // Executa no caso Try e no caso Catch
       setLoading(false);
     }
-  };
+  }, [showToast]);
 
   // Ao carregar a pagina carregue os filmes
   //Função (Diz o que fazer)
   // Array de Dependencias
   useEffect(() => {
     carregarFilmes();
-  }, []);
+  }, [carregarFilmes]);
 
   // loading, erro
   const [loading, setLoading] = useState(true);
-  const [erro, setErro] = useState("");
 
   const [search, setSearch] = useState("");
   const [selectedGenre, setSelectedGenre] = useState("");
@@ -193,7 +194,7 @@ export const Home = () => {
 
       {loading ? (
         <div className="home-loading">Carregando filmes...</div>
-      ) : erro ? (                           
+      ) : erro ? (
         <div className="glass home-empty">
           <h3 className="home-empty-title">Ops!</h3>
           <p className="home-empty-text">{erro}</p>

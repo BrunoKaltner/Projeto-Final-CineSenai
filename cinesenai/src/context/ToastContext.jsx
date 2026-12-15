@@ -1,14 +1,18 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
 const ToastContext = createContext();
 
 export const ToastProvider = ({ children }) => {
   const [mensagem, setMensagem] = useState(null);   // { texto, tipo } ou null
+  const timer = useRef(null);
 
-  const showToast = (texto, tipo = 'success') => {
+  const showToast = useCallback((texto, tipo = 'success') => {
+    clearTimeout(timer.current);
     setMensagem({ texto, tipo });
-    setTimeout(() => setMensagem(null), 3000);
-  };
+    timer.current = setTimeout(() => setMensagem(null), 3000);
+  }, []);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   return (
     <ToastContext.Provider value={{ showToast }}>

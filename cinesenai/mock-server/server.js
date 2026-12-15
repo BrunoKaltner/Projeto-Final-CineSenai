@@ -3,6 +3,7 @@
 // Os dados ficam em memória: reiniciar o servidor volta ao estado inicial.
 import http from 'node:http';
 import { randomUUID } from 'node:crypto';
+import { Buffer } from 'node:buffer';
 
 const PORT = 8080;
 
@@ -174,6 +175,9 @@ const rotas = [
   ['POST', /^\/api\/sessoes$/, (req, m, b) => {
     exigeAdmin(req); achar(filmes, b.filmeId, 'Filme'); achar(salas, b.salaId, 'Sala');
     const s = { id: id(), filmeId: Number(b.filmeId), salaId: Number(b.salaId), inicio: comZ(b.inicio), fim: comZ(b.fim), preco: b.preco };
+    const inicio = new Date(s.inicio).getTime(); const fim = new Date(s.fim).getTime();
+    if (!Number.isFinite(inicio) || !Number.isFinite(fim) || fim <= inicio || !(Number(s.preco) > 0)) throw new HttpError(400, 'Informe um horário e um preço válidos.');
+    if (sessoes.some((x) => x.salaId === s.salaId && new Date(x.inicio).getTime() < fim && new Date(x.fim).getTime() > inicio)) throw new HttpError(409, 'Já existe uma sessão neste horário para a sala.');
     sessoes.push(s); return [201, sessaoCompleta(s)];
   }],
   ['DELETE', /^\/api\/sessoes\/(\d+)$/, (req, m) => { exigeAdmin(req); sessoes.splice(sessoes.indexOf(achar(sessoes, m[1], 'Sessão')), 1); return [204, null]; }],

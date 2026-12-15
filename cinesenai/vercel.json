@@ -2,7 +2,7 @@
     "rewrites": [
         {
             "source": "/api/:path*",
-            "destination": ""
+            "destination": "https://api-nicolas-cinesenai-fpd7bthsemdka3b4.chilecentral-01.azurewebsites.net"
         },
         {
             "source": "/(.*)",

@@ -40,7 +40,7 @@ export const Login = () => {
       showToast(err.message, 'error');
     }
   };
-    };
+    
 
     return (
         <div className="auth-container">
@@ -65,7 +65,6 @@ export const Login = () => {
                         />
                     </div>
 
-                    {erro && <p style={{ color: '#f87171', marginBottom: '1rem' }}>{erro}</p>}
                     <button type="submit" className="btn btn-primary login-submit-btn">Entrar</button>
                 </form>
 

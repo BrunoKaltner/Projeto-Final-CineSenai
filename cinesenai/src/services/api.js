@@ -84,7 +84,7 @@ export const api = {
 
   sessoes: {
     // listarPorFilme e listarPorData                      QUERY PARAMETERS
-    listarPorFilme: (filmeId) => request(`/api/sessoes?filmeId=${filmeId}`),
+    listarPorFilme: (filmeId) => request(`/api/sessoes${filmeId ? `?filmeId=${filmeId}` : ''}`),
     listarPorData: (data) => request(`/api/sessoes?data=${data}`),
     listarAssentos: (id) => request (`/api/sessoes/${id}/assentos`),
     // buscarPorId, criar e deletar
@@ -101,7 +101,7 @@ export const api = {
 
     admin: {
       listarReservas: () => request(`/api/admin/reservas`),
-      gerarRelatorio: () => request(`/api/admin/reservas`),
+      gerarRelatorio: () => request(`/api/admin/relatorios`),
       promoverUsuario: (id) => request(`/api/admin/usuarios/${id}/promover`, {method: 'PATCH'}),
     },
 

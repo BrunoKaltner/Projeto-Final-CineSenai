@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { formatarData, formatarHora, formatarPreco } from '../utils/formatar';
@@ -9,20 +9,19 @@ export const MinhasReservas = () => {
   const [reservas, setReservas] = useState([]);
   const [loading, setLoading] = useState(true);
   const { showToast } = useToast();
-  const carregarReservas = async () => {
+  const carregarReservas = useCallback(async () => {
     try {
       setReservas(await api.reservas.listarMinhas());
-    } catch (err) {
+    } catch {
       showToast('Erro ao carregar suas reservas.', 'error');
     } finally {
       setLoading(false);
     }
-  };
+  }, [showToast]);
 
   useEffect(() => {
-    showToast('Reserva cancelada.');
     carregarReservas();
-  }, []);
+  }, [carregarReservas]);
 
   // 👉 o passo 4 entra aqui
     const cancelar = async (id) => {
@@ -30,7 +29,8 @@ export const MinhasReservas = () => {
 
     try {
       await api.reservas.cancelar(id);
-      carregarReservas();
+      showToast('Reserva cancelada.');
+      await carregarReservas();
     } catch (err) {
       showToast(err.message, 'error');
     }
