@@ -57,22 +57,22 @@ export const api = {
 
   filmes: {
     
-    listar: () => request('/api/filme'),
+    listar: () => request('/api/filmes'),
 
-    buscarPorId: (id) => request(`/api/filme/${id}`),
+    buscarPorId: (id) => request(`/api/filmes/${id}`),
 
-    criar: (filme) => request("/api/filme", {method: 'POST', body: JSON.stringify(filme)}),
+    criar: (filme) => request("/api/filmes", {method: 'POST', body: JSON.stringify(filme)}),
 
-    atualizar: (id, filme) => request(`/api/filme/${id}`, {method: 'PUT', body: JSON.stringify(filme)}),
+    atualizar: (id, filme) => request(`/api/filmes/${id}`, {method: 'PUT', body: JSON.stringify(filme)}),
 
-    deletar: (id) => request(`/api/filme/${id}`, {method: 'DELETE'}),
+    deletar: (id) => request(`/api/filmes/${id}`, {method: 'DELETE'}),
 
     uploadImagem: (id, arquivo) => {
       const formData = new FormData();
       formData.append('imagem', arquivo)
-      return request(`/api/filme/${id}/imagem`, {method: "POST", body: formData});
+      return request(`/api/filmes/${id}/imagem`, {method: "POST", body: formData});
     },
-    removerImagem: (id) => request(`/api/filme/${id}/imagem`, {method: "DELETE"}),
+    removerImagem: (id) => request(`/api/filmes/${id}/imagem`, {method: "DELETE"}),
   },
 
   salas: {
@@ -94,8 +94,8 @@ export const api = {
   },
 
     avaliacoes: {
-    listar: (filmeId) => request(`/api/filme/${filmeId}/avaliacoes`),
-    criar: (filmeId, avaliacao) => request(`/api/filme/${filmeId}/avaliacoes`, {method: 'POST', body: JSON.stringify(avaliacao)}),
+    listar: (filmeId) => request(`/api/filmes/${filmeId}/avaliacoes`),
+    criar: (filmeId, avaliacao) => request(`/api/filmes/${filmeId}/avaliacoes`, {method: 'POST', body: JSON.stringify(avaliacao)}),
     },
 
 
